@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "201159203271",
+    "project_id": "pdf-siging-app",
+    "storage_bucket": "pdf-siging-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:201159203271:android:7928458ddef0fb23d621e2",
+        "android_client_info": {
+          "package_name": "com.example.pdf_signing_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDas18a2LKU6dZrWTPvkL18rWHwlvDmOMM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
