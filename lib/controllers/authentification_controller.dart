@@ -37,7 +37,7 @@ class AuthentificationController extends GetxController {
           );
 
         
-
+        Navigator.pop(context);
         Navigator.pop(context);
         Get.offAllNamed(
           '/home',
@@ -61,8 +61,21 @@ class AuthentificationController extends GetxController {
               message: "58".tr,
               onTap: () {
                 Navigator.pop(context);
+                Get.back();
               });
         }
+      } on Exception catch(e) {
+        if (e.toString() == "Exception: email-depricated") {
+        CustomAlertDialog.show(
+            context: context,
+            message: "email doesn't exist".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pop(context);
+              Get.back();
+            });
+      }
       }
   }
 
@@ -104,7 +117,7 @@ class AuthentificationController extends GetxController {
        Employee(lname: lastName, fname: firstName, email: email, password: password, phoneNumber: phoneNumber, cin: id, session: session)
       );
 
-      await employeeDao.addEmployee(employee: Employee(lname: lastName, fname: firstName, email: email, password: password, phoneNumber: phoneNumber, cin: id, session: session));
+      await employeeDao.signupEmployee(employee: Employee(lname: lastName, fname: firstName, email: email, password: password, phoneNumber: phoneNumber, cin: id, session: session));
       Navigator.pop(context);
 
       CustomAlertDialog.show(
@@ -155,6 +168,15 @@ class AuthentificationController extends GetxController {
         CustomAlertDialog.show(
             context: context,
             message: "58".tr,
+            type: AlertType.warning,
+            onTap: () {
+              Navigator.pop(context);
+            });
+      }else if(e.toString() == "Exception: Confirmation-invalid"){
+        Navigator.pop(context);
+        CustomAlertDialog.show(
+            context: context,
+            message: "session-doesn't-exist",
             type: AlertType.warning,
             onTap: () {
               Navigator.pop(context);

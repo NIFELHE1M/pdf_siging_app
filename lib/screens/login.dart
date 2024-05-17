@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pdf_signing_app/controllers/authentification_controller.dart';
-import 'package:pdf_signing_app/widgets/Button.dart';
+import 'package:pdf_signing_app/widgets/button.dart';
 import 'package:pdf_signing_app/widgets/customappbar.dart';
 import 'package:pdf_signing_app/widgets/customtextfield.dart';
 
@@ -125,7 +125,7 @@ class Login extends StatelessWidget {
                   Expanded(child: Container()),
                   GestureDetector(
                     onTap: () {
-                      //Get.toNamed('/resetPasswordScreen');
+                      Get.toNamed('/resetPasswordScreen');
                     },
                     child: Text(
                        "Mot de passe oublie?".tr,

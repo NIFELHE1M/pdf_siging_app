@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:pdf_signing_app/bindings/auhtentification_screens_bindings.dart';
 import 'package:pdf_signing_app/screens/home.dart';
 import 'package:pdf_signing_app/screens/login.dart';
+import 'package:pdf_signing_app/screens/reset_password.dart';
 import 'package:pdf_signing_app/screens/singup.dart';
 
 class Routes {
@@ -38,10 +39,10 @@ class Routes {
           page: () => SignUp(),
           transition: Transition.fadeIn
         ),
-        /*  GetPage(
+          GetPage(
             name: "/resetPasswordScreen",
             page: () => ResetPasswordScreen(),
-            transition: Transition.fadeIn) */
+            transition: Transition.fadeIn)
       ]
     ),
   ];

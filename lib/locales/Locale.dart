@@ -46,6 +46,17 @@ class MyLocale implements Translations {
       "Adresse e-mail invalide":"Invalid email address",
       "Mot de passe invalide":"Invalid password",
       "25":"Hello",
+      "Session invalide" : "Invalide Session",
+      "64":"Incorrect password or email",
+      "58":"An issue occurred. Please try again later",
+      "email doesn't exist" : "email doesn't exist",
+      "63":"Account created successfully",
+      "62":"Email already in use",
+      "61":"Invalid email",
+      "46":"Confirmation password incorect",
+      "59":"Email sent",
+      "57":"User not found",
+      "45":"Continue",
     },
 
     'fr': {
@@ -91,6 +102,17 @@ class MyLocale implements Translations {
       "Adresse e-mail invalide":"Adresse e-mail invalide",
       "Mot de passe invalide":"Mot de passe invalide",
       "25":"Bonjour",
+      "Session invalide" : "Session invalide",
+      "64":"Mot de passe ou email incorrect",
+      "58":"Un problème est survenu. Veuillez réessayer ultérieurement",
+      "email doesn't exist" : "email n'exist pas",
+      "63":"Compte cree avec succes",
+      "62":"Email deja utilise",
+      "61":"Email invalide",
+      "46":"Code de comfirmation incorrecte",
+      "59":"Email envoyé",
+      "57":"Utilisateure non trouvé",
+      "45":"continuer",
     }
 
   };

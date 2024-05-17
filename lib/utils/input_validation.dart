@@ -55,7 +55,7 @@ class  InputValidation {
 
   static String? isSessionValide(String session){
     final RegExp regex = RegExp(r'^ADP\\[a-zA-Z]+$');
-    if (!regex.hasMatch(session)) return "Session invalide";
+    if (!regex.hasMatch(session)) return "Session invalide".tr;
     return null;
   }
 

@@ -13,19 +13,17 @@ class AuthentificationDao {
   static Future login({required String email,required String password}) async { 
       AdminDao adminDao=AdminDao();
       EmployeeDao employeDao = EmployeeDao();
-      await FirebaseAuth.instance.signInWithEmailAndPassword(email:email ,password:password );
-
       bool isEmploye = await employeDao.emailExists(email : email);
       bool isAdmin=await adminDao.emailExists(email: email);
-
-      if(isEmploye){
+      await FirebaseAuth.instance.signInWithEmailAndPassword(email:email ,password:password );
+      if (!isEmploye && !isAdmin) {
+        throw Exception("email-depricated");
+      }else if(isEmploye){
         Get.find<SessionVariablesController>().userId=await employeDao.getEmployeeId(email: email);
         Get.find<SessionVariablesController>().userType=UserFiltre.employee;
         Get.find<SessionVariablesController>().userFirstName=(await employeDao.getEmployee( Get.find<SessionVariablesController>().userId)).fname;
         Get.find<SessionVariablesController>().userLastName=(await employeDao.getEmployee( Get.find<SessionVariablesController>().userId)).lname;
-       
-      }
-      else if(isAdmin){
+      }else if(isAdmin){
         Get.find<SessionVariablesController>().userId=await adminDao.getAdminId(email: email);
         Get.find<SessionVariablesController>().userType=UserFiltre.admin;
         Get.find<SessionVariablesController>().userFirstName=(await adminDao.getAdmin( Get.find<SessionVariablesController>().userId)).fname;
@@ -39,11 +37,15 @@ class AuthentificationDao {
     if(!exists){
       throw Exception('user-not-found');
     }
-
     await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
   }
 
   static Future signUp(Employee employee)async {
+    EmployeeDao employeDao = EmployeeDao();
+    bool exist = await employeDao.sessionExists(session: employee.session);
+    if(!exist){
+      throw Exception("Confirmation-invalid");
+    }
     await _createAccount(email: employee.email, password: employee.password);
   }
 

@@ -9,7 +9,7 @@ import 'package:pdf_signing_app/controllers/session_variables_controller.dart';
 import 'package:pdf_signing_app/firebase_options.dart';
 import 'package:pdf_signing_app/locales/Themes.dart';
 import 'package:pdf_signing_app/routes/routes.dart';
-import 'locales/Locale.dart';
+import 'locales/locale.dart';
 
 Future<void> main() async {
   await GetStorage.init();
