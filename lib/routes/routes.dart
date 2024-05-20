@@ -1,7 +1,12 @@
 import 'package:get/get.dart';
+import 'package:pdf_signing_app/bindings/add_staff_bindings.dart';
 import 'package:pdf_signing_app/bindings/auhtentification_screens_bindings.dart';
-import 'package:pdf_signing_app/screens/home.dart';
+import 'package:pdf_signing_app/bindings/delete_binding.dart';
+import 'package:pdf_signing_app/bindings/homebindig.dart';
+import 'package:pdf_signing_app/screens/add_staff_screen.dart';
+import 'package:pdf_signing_app/screens/delete_screen.dart';
 import 'package:pdf_signing_app/screens/login.dart';
+import 'package:pdf_signing_app/screens/mainscreen.dart';
 import 'package:pdf_signing_app/screens/reset_password.dart';
 import 'package:pdf_signing_app/screens/singup.dart';
 
@@ -9,25 +14,25 @@ class Routes {
   static final routes = [
     GetPage(
       name: "/home",
-      page: () => const Home(),
-      //binding: MainScreenBindings(),
+      page: () => const MainScreen(),
+      binding: HomeBinding(),
       transition: Transition.rightToLeft,
       transitionDuration: const Duration(milliseconds: 500),
     ),
-     /* GetPage(
+    GetPage(
       name: '/addStaffScreen',
       page: () =>  AddStaffScreen(),
       binding: AddStaffBinding(),
       transition: Transition.downToUp,
       transitionDuration: const Duration(milliseconds: 450),
-    ), */
-    /* GetPage(
+    ),
+    GetPage(
       name: '/deleteScreen',
-      page: () => DeleteScreen(),
+      page: () => const DeleteScreen(),
       binding: DeleteBinding(),
       transition: Transition.downToUp,
       transitionDuration: const Duration(milliseconds: 450),
-    ), */
+    ),
     GetPage(
       name: "/",
       page: () => Login(),

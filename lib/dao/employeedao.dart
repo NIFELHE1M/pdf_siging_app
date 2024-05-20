@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:get/get.dart';
 import 'package:pdf_signing_app/dao/collections_names.dart';
 import 'package:pdf_signing_app/models/employe.dart';
 
@@ -37,6 +38,42 @@ class EmployeeDao {
     QuerySnapshot employeeSnapshot=await _employees.where('email',isEqualTo: email).get();
     return employeeSnapshot.docs.first.id;
   }
+
+  Stream<QuerySnapshot> getAllEmployeesStream() {
+    CollectionReference patientsCollection =
+        FirebaseFirestore.instance.collection(CollectionNames.Employee_COLLECTION_NAME);
+
+    return patientsCollection.snapshots();
+  }
+
+  Future<void> deleteemployee(String session) async {
+    try {
+      QuerySnapshot employeeSnapshot = await FirebaseFirestore.instance
+          .collection(CollectionNames.Employee_COLLECTION_NAME)
+          .where('session',isEqualTo: session)
+          .get();
+      
+      if (employeeSnapshot.docs.isNotEmpty) {
+        DocumentSnapshot documentSnapshot = await FirebaseFirestore.instance
+          .collection(CollectionNames.Employee_COLLECTION_NAME)
+          .doc(employeeSnapshot.docs.first.id)
+          .get();
+        QuerySnapshot historySnapshot = await documentSnapshot.reference
+            .collection(CollectionNames.HISTORY_COLLECTION_NAME)
+            .get();
+        for (QueryDocumentSnapshot historySnapshot in historySnapshot.docs) {
+          if (historySnapshot.exists) {
+            await historySnapshot.reference.delete();
+          }
+        }
+        await documentSnapshot.reference.delete();
+      }
+    } catch (e) {
+      printError();
+    }
+  }
+
+
 
   Future<Employee> getEmployee(String documentId) async{
     final snapshot = await _employees.doc(documentId).get();

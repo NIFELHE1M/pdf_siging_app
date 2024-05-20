@@ -1,0 +1,22 @@
+import 'package:get/get.dart';
+import 'package:pdf_signing_app/controllers/session_variables_controller.dart';
+import 'package:pdf_signing_app/dao/historydao.dart';
+import 'package:pdf_signing_app/models/history.dart';
+
+class MainPageController extends GetxController{
+
+  late HistoryDao _historyDao;
+
+  MainPageController(){
+    _historyDao = HistoryDao(Get.find<SessionVariablesController>().userId);
+  }
+
+  Future<History>? getLatestdocSigned(){
+    return _historyDao.getlatestHistory();
+  }
+
+  Future<List<History>>? getallhistory(){
+    return _historyDao.getAllHistory();
+  }
+  
+}

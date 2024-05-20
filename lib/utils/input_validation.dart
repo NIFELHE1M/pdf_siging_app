@@ -39,7 +39,7 @@ class  InputValidation {
     
     final RegExp regex = RegExp(r'^[A-z][0-9]{6}$$',);
     final RegExp regex2 = RegExp(r'^[A-z]{2}[0-9]{5}$',);
-    if(!regex.hasMatch(cin) && !regex2.hasMatch(cin)) return"Prenom invalide".tr;
+    if(!regex.hasMatch(cin) && !regex2.hasMatch(cin)) return"cin invalide".tr;
     return null;
     
   }
@@ -48,7 +48,7 @@ class  InputValidation {
     
     final RegExp regex = RegExp(r'^^0[67][0-9]{8}$$',);
   
-    if(!regex.hasMatch(cin)) return"Cin invalide".tr;
+    if(!regex.hasMatch(cin)) return"numero invalide".tr;
     return null;
     
   }

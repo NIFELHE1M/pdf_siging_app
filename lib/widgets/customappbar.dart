@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pdf_signing_app/controllers/authentification_controller.dart';
 import 'package:pdf_signing_app/controllers/dark_light_mode_controller.dart';
+import 'package:pdf_signing_app/controllers/session_variables_controller.dart';
+import 'package:pdf_signing_app/screens/screenwidgets/languagesheet.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
@@ -32,7 +34,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         IconButton(
           onPressed: () {
-            
+            LanguageBottomSheet.show(context);
           },
           icon: const Icon(Icons.language_sharp),
           iconSize: 30,
@@ -74,7 +76,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         IconButton(
           onPressed: () {
-             
+            LanguageBottomSheet.show(context);
           },
           icon: const Icon(Icons.language_sharp),
           iconSize: 30,
@@ -92,7 +94,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         GetBuilder<AuthentificationController>(
           builder: (authController) {
-            if (FirebaseAuth.instance.currentUser != null) {
+            if (Get.find<SessionVariablesController>().userId != '') {
               return IconButton(
                 onPressed: () {
                   authController.signOut(context);

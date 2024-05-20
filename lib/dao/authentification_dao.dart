@@ -21,13 +21,9 @@ class AuthentificationDao {
       }else if(isEmploye){
         Get.find<SessionVariablesController>().userId=await employeDao.getEmployeeId(email: email);
         Get.find<SessionVariablesController>().userType=UserFiltre.employee;
-        Get.find<SessionVariablesController>().userFirstName=(await employeDao.getEmployee( Get.find<SessionVariablesController>().userId)).fname;
-        Get.find<SessionVariablesController>().userLastName=(await employeDao.getEmployee( Get.find<SessionVariablesController>().userId)).lname;
       }else if(isAdmin){
         Get.find<SessionVariablesController>().userId=await adminDao.getAdminId(email: email);
         Get.find<SessionVariablesController>().userType=UserFiltre.admin;
-        Get.find<SessionVariablesController>().userFirstName=(await adminDao.getAdmin( Get.find<SessionVariablesController>().userId)).fname;
-        Get.find<SessionVariablesController>().userLastName=(await adminDao.getAdmin( Get.find<SessionVariablesController>().userId)).lname;
       }
   }
 

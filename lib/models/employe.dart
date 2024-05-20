@@ -13,6 +13,7 @@ class Employee extends Personel{
     required super.phoneNumber, 
     required super.cin,
     required super.session,
+    this.history
   });
 
   Employee.fromJson(Map<String, dynamic> json)

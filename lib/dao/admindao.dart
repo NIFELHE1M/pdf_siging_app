@@ -24,12 +24,12 @@ class AdminDao {
     return false;
   }
 
-   Future<String> getAdminId({required String email}) async{
+  Future<String> getAdminId({required String email}) async{
     QuerySnapshot adminSnapshot=await _admins.where('email',isEqualTo: email).get();
     return adminSnapshot.docs.first.id;
   }
 
-    Future<Admin> getAdmin(String documentId) async{
+  Future<Admin> getAdmin(String documentId) async{
     final snapshot = await _admins.doc(documentId).get();
     return snapshot.data() as Admin;
   }
