@@ -34,7 +34,6 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  syncfusion_flutter_pdf: ^20.1.55
   qr_flutter: ^4.0.0
   path_provider: ^2.0.9
   universal_html: ^2.0.6
@@ -45,6 +44,8 @@ dependencies:
   firebase_auth: ^4.19.5
   cloud_firestore: ^4.17.3
   fl_chart: ^0.68.0
+  pdf_image_renderer: ^0.7.0
+  pdf: ^3.10.8
 
 dev_dependencies:
   flutter_test:

@@ -6,10 +6,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:pdf_signing_app/controllers/session_variables_controller.dart';
+import 'package:pdf_signing_app/dao/admindao.dart';
 import 'package:pdf_signing_app/dao/employeedao.dart';
 import 'package:pdf_signing_app/dao/historydao.dart';
-import 'package:pdf_signing_app/models/employe.dart';
+import 'package:pdf_signing_app/dao/historydaoAdmin.dart';
 import 'package:pdf_signing_app/models/history.dart';
+import 'package:pdf_signing_app/models/personel.dart';
 import 'package:pdf_signing_app/screens/alert_dialog.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -19,21 +21,34 @@ import 'dart:io';
 
 class PdfSigningController extends GetxController{
 
-  static var counter = 0;
 
   Future<void> addHistorytoDB(Uint8List pdfData, String filename, BuildContext context) async{
 
     try {
-      HistoryDao historyDao = HistoryDao(Get.find<SessionVariablesController>().userId);
 
       await editPdfWithQrCode(pdfData, filename);
 
-      await historyDao.addHistory(
-        history: History(
-          Timestamp.fromMillisecondsSinceEpoch(DateTime.now().millisecondsSinceEpoch),
-          filename
-        )
-      );
+      if (Get.find<SessionVariablesController>().isEmploye()) {
+        HistoryDao historyDao = HistoryDao(Get.find<SessionVariablesController>().userId);
+        
+        await historyDao.addHistory(
+          history: History(
+            Timestamp.fromMillisecondsSinceEpoch(DateTime.now().millisecondsSinceEpoch),
+            filename
+          )
+        );
+      }
+
+      if (Get.find<SessionVariablesController>().isAdmin()) {
+        HistoryDaoAdmin historyDaoAdmin = HistoryDaoAdmin(Get.find<SessionVariablesController>().userId);
+        
+        await historyDaoAdmin.addHistory(
+          history: History(
+            Timestamp.fromMillisecondsSinceEpoch(DateTime.now().millisecondsSinceEpoch),
+            filename
+          )
+        );
+      }
 
       CustomAlertDialog.show(
         type: AlertType.comfirmation,
@@ -61,12 +76,13 @@ class PdfSigningController extends GetxController{
   
   Future<void> editPdfWithQrCode(Uint8List pdfData ,String filename) async {
 
-    print(1);
-    EmployeeDao employeeDao = EmployeeDao();
+    Personel employee;
 
-    Employee employee = await employeeDao.getEmployee(Get.find<SessionVariablesController>().userId);
-
-    print(2);
+    if (Get.find<SessionVariablesController>().isAdmin()) {
+      employee = await AdminDao().getAdmin(Get.find<SessionVariablesController>().userId) as Personel;
+    } else {
+      employee = await EmployeeDao().getEmployee(Get.find<SessionVariablesController>().userId) as Personel;
+    }
   // Load the existing PDF document
     final PdfDocument document = PdfDocument(inputBytes: pdfData);
 
@@ -124,27 +140,20 @@ class PdfSigningController extends GetxController{
   );
 
 
-    print(3);
     // Save the document
     final List<int> bytes = await document.save();
     
-    print(4);
+    
     // For Web
     if (kIsWeb) {
       html.AnchorElement(href: 'data:application/octet-stream;charset=utf-16le;base64,${base64.encode(bytes)}')
         ..setAttribute('download', 'edited_output.pdf')
         ..click();
     } else {
-      print(5);
       final directory = await getDownloadsDirectory();
-      print(6);
       final path = '${directory?.path}/edited_output:$filename.pdf';
-      counter++;
-      print(7);
       final file = File(path);
-      print(8);
       await file.writeAsBytes(bytes);
-      print(9);
       // You can open the file using any PDF viewer in the mobile device
     }
     document.dispose();

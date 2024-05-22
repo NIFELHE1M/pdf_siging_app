@@ -49,19 +49,16 @@ class MainScreen extends GetView {
   }
 
   Widget _buildWebView(BuildContext context) {
-    bool isAdmin = Get.find<SessionVariablesController>().isAdmin();
     return Scaffold(
       appBar: const CustomAppBar(),
       body: Row(
         children: [
-          Expanded(
-         flex: isAdmin ? 0 : 1, // Assign flex only if user is not an admin
-          child: isAdmin
-              ? const SizedBox.shrink() // Use a zero-sized container if user is admin
-              : const NavigationRailWidget(),
+          const Expanded(
+         flex: 1, // Assign flex only if user is not an admin
+          child: NavigationRailWidget(),
           ),
           Expanded(
-            flex: isAdmin ? 5 : 5, // Assign flex to give page view desired space
+            flex: 5, // Assign flex to give page view desired space
             child: PageView(
               controller: Get.find<BottomNavBarController>().pageController,
               onPageChanged: Get.find<BottomNavBarController>().onPageChanged,

@@ -53,9 +53,10 @@ class SignScreen extends GetView {
                     if (result != null) {
                       File file = File(result.files.single.path!);
                       // Get the PDF file bytes
-                      Uint8List? pdfBytes = file.readAsBytesSync();
+                      Uint8List? pdfBytes = await file.readAsBytes();
+
                       // Call the function to edit the PDF
-                        await Get.find<PdfSigningController>().addHistorytoDB(pdfBytes, result.names[0] as String, context);
+                        await Get.find<PdfSigningController>().addHistorytoDB(pdfBytes, file.path, context);
                       // Debugging: Print file details
                     }
                   }else{
@@ -148,18 +149,20 @@ class SignScreen extends GetView {
                       color: Colors.transparent,
                     ),
                     child:FutureBuilder(
-                      future: controller.getallhistory(), 
+                      future: Get.find<SessionVariablesController>().isEmploye() 
+                                ?controller.getallhistory()
+                                :controller.getallhistoryAdmin(),
                       builder: (context,snapshot){
                         if (snapshot.connectionState == ConnectionState.waiting) {
                           return Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary,)); 
                         } else if (snapshot.hasError) {
+                          if(snapshot.data == null){
+                            return Center(child: Padding(
+                              padding: const EdgeInsets.only(top:30.0),
+                              child: Text("you still didn't sing any document".tr),
+                            ),);
+                          }
                           return Text('Error: ${snapshot.error}');
-                        }
-                        else if(snapshot.data == null){
-                          return Center(child: Padding(
-                            padding: const EdgeInsets.only(top:30.0),
-                            child: Text("you still didn't sing any document".tr),
-                          ),);
                         }
                         List<History> history =snapshot.data!;
                         return ListView.builder(
@@ -249,26 +252,28 @@ class SignScreen extends GetView {
               borderRadius: BorderRadius.circular(15),
               onTap: () async {
                 // Pick the PDF file
-            FilePickerResult? result = await FilePicker.platform.pickFiles(
-              type: FileType.custom,
-              allowedExtensions: ['pdf'],
-            );
-
-            if (result != null && result.files.single.bytes != null) {
-              // Get the PDF file bytes
-              Uint8List pdfBytes = result.files.single.bytes!;
-              String fileName = result.names[0] ?? 'output.pdf';
-
-              // Debugging: Print file details
-              print('Picked file: $fileName');
-              print('File size: ${pdfBytes.length} bytes');
-
-              // Call the function to edit the PDF
-              await Get.find<PdfSigningController>().addHistorytoDB(pdfBytes, fileName, context);
-            } else {
-              // Handle the case where the user didn't pick any file or bytes are null
-              print('No file picked or file bytes are null');
-            }
+            if (!kIsWeb) {
+                    FilePickerResult? result = await FilePicker.platform.pickFiles();
+                    if (result != null) {
+                      File file = File(result.files.single.path!);
+                      // Get the PDF file bytes
+                      Uint8List? pdfBytes = file.readAsBytesSync();
+                      // Call the function to edit the PDF
+                        await Get.find<PdfSigningController>().addHistorytoDB(pdfBytes, result.names[0] as String, context);
+                      // Debugging: Print file details
+                    }
+                  }else{
+                    FilePickerResult? result = await FilePicker.platform.pickFiles(
+                      type: FileType.custom,
+                      allowedExtensions: ['pdf'],
+                    );
+                    if (result != null) {
+                      // Get the PDF file bytes
+                      Uint8List pdfBytes = result.files.single.bytes!;
+                      // Call the function to edit the PDF
+                      await Get.find<PdfSigningController>().addHistorytoDB(pdfBytes, result.names[0] as String, context);
+                    }
+                  }
               },
               child: Ink(
                 // height: 130,
@@ -343,22 +348,23 @@ class SignScreen extends GetView {
                           color: Colors.transparent,
                         ),
                         child:FutureBuilder(
-                                future: controller.getallhistory(),
+                                future: Get.find<SessionVariablesController>().isEmploye() 
+                                ?controller.getallhistory()
+                                :controller.getallhistoryAdmin(),
                                 builder: (context, snapshot) {
                                   if (snapshot.connectionState == ConnectionState.waiting) {
                                     return Center(
                                       child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary),
                                     );
                                   } else if (snapshot.hasError) {
-                                    return Text('Error: ${snapshot.error}');
-                                  } else if (snapshot.data == null) {
-                                    return Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(top: 30.0),
-                                        child: Text("68".tr),
-                                      ),
-                                    );
-                                  }
+                                      if(snapshot.data == null){
+                                        return Center(child: Padding(
+                                          padding: const EdgeInsets.only(top:30.0),
+                                          child: Text("you still didn't sing any document".tr),
+                                        ),);
+                                      }
+                                      return Text('Error: ${snapshot.error}');
+                                    }
                                   List<History> history= snapshot.data!;
                       
                                   return ListView.builder(
