@@ -276,6 +276,30 @@ class Home extends GetView{
             ),
           ),
         ),
+        if(Get.find<SessionVariablesController>().isAdmin()) const SizedBox(
+          height: 15,
+        ),
+        if(Get.find<SessionVariablesController>().isAdmin()) 
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.of(context).size.height * .04
+          ),
+          child: Text(
+            '${'Admin chart of '.tr}${DateTime.now().year}',
+            style: const TextStyle(
+              fontSize: 15, fontWeight: FontWeight.w800,
+            ),
+          )
+        ),
+        if(Get.find<SessionVariablesController>().isAdmin()) const SizedBox(
+          height: 15,
+        ),
+        if(Get.find<SessionVariablesController>().isAdmin()) Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.of(context).size.height * 0.02,
+          ),
+          child: const DocumentSigningLineChart(),
+        ),
       ],
     );
   }
@@ -393,7 +417,32 @@ class Home extends GetView{
                     if(Get.find<SessionVariablesController>().isEmploye()) const SizedBox(
                       height: 15,
                     ),
+                    if(Get.find<SessionVariablesController>().isAdmin()) const SizedBox(
+          height: 15,
+        ),
+        if(Get.find<SessionVariablesController>().isAdmin()) 
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.of(context).size.height * .04
+          ),
+          child: Text(
+            '${'Admin chart of '.tr}${DateTime.now().year}',
+            style: const TextStyle(
+              fontSize: 15, fontWeight: FontWeight.w800,
+            ),
+          )
+        ),
+        if(Get.find<SessionVariablesController>().isAdmin()) const SizedBox(
+          height: 15,
+        ),
+        if(Get.find<SessionVariablesController>().isAdmin()) Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.of(context).size.height * 0.02,
+          ),
+          child: const DocumentSigningLineChart(),
+        ),
                   ],
+                  
             ),
           ),
           if(Get.find<SessionVariablesController>().isEmploye())

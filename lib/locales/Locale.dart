@@ -80,6 +80,11 @@ class MyLocale implements Translations {
       "List of employee" : "List of employee",
       'Delete':'Delete',
       'Export history' : 'Export history',
+      'the history is not exported' : 'the history is not exported',
+      'Please Confirm': 'Please Confirm',
+      'Are you sure to remove the employee?':'Are you sure to remove the employee?',
+      'Yes':'Yes',
+      'No':'No',
     },
 
     'fr': {
@@ -158,7 +163,12 @@ class MyLocale implements Translations {
       "the employee is deleted" : "l'employé est supprimer",
       "List of employee" : "la list des employés",
       'Delete':'Supprimer',
-      'Export history' : 'Exporter historique'
+      'Export history' : 'Exporter historique',
+      'the history is not exported' : 'l historique n est pas exporter',
+      'Please Confirm' : 'Confirmer',
+      'Are you sure to remove the employee?' : 'Vous etes sur de supprimmer l employer?',
+      'Yes' : 'Oui',
+      'No' : 'Non',
     }
 
   };

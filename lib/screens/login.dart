@@ -70,21 +70,106 @@ class Login extends StatelessWidget {
         horizontal: MediaQuery.of(context).size.width * 0.03,
         vertical: MediaQuery.of(context).size.height * 0.02,
       ),
-      child: Column(
-        children: [
-          Hero(
-            tag: 'logo',
-            child: Image(
-              height: MediaQuery.of(context).size.height * 0.38,
-              image: const AssetImage('assets/login_image.png'),
+      child: ListView(
+      children: [
+        Container(
+              alignment: Alignment.centerLeft,
+              child: Image(
+                height: MediaQuery.of(context).size.height * 0.6,
+                image: const AssetImage('assets/login_image.png'),
+              ),
             ),
+        Form(
+          key: _loginFormKey,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Text(
+                  "Veuillez Saisir vos information".tr,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 15),
+              CustomTextField.email(
+                controller: _emailController,
+              ),
+              const SizedBox(height: 15),
+              CustomTextField.password(
+                controller: _passwordController,
+              ),
+              const SizedBox(height: 15),
+              Row(
+                children: [
+                  Expanded(child: Container()),
+                  GestureDetector(
+                    onTap: () {
+                      Get.toNamed('/resetPasswordScreen');
+                    },
+                    child: Text(
+                       "Mot de passe oublie?".tr,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.secondary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 25),
+              Button(
+                onTap: () {
+                  if (_loginFormKey.currentState!.validate()) {
+                    Get.find<AuthentificationController>().login(
+                      context: context,
+                      email: _emailController.text,
+                      password: _passwordController.text,
+                    );
+                  }
+                },
+                text: "Se connecter".tr,
+                height: 50,
+              ),
+              const SizedBox(height: 15),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Vous n'avez pas de compte ?".tr,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Get.toNamed('/signUp');
+                    },
+                    child: Text(
+                      "Creer Compte".tr,
+
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.secondary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 15),
+            ],
           ),
-          const SizedBox(height: 20),
-          Expanded(
-            child: _buildLoginForm(context),
-          ),
-        ],
-      ),
+        ),
+      ],
+    )
     );
   }
 
@@ -92,7 +177,7 @@ class Login extends StatelessWidget {
 
 
   Widget _buildLoginForm(BuildContext context) {
-     double sizedBoxHeight = MediaQuery.of(context).size.width > 600 ? 0.35 : 0.05;
+    double sizedBoxHeight = MediaQuery.of(context).size.width > 600 ? 0.35 : 0.05;
 
     return ListView(
       children: [

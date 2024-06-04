@@ -124,15 +124,13 @@ class SignScreen extends GetView {
             ),
             child: Title(
               color: Theme.of(context).colorScheme.onBackground,
-              child:!Get.find<SessionVariablesController>().isAdmin()
-                ?Text(
+              child:Text(
                   "Document signed".tr,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                   ),
                 )
-                :const SizedBox(height: 20,)
             ),
           ),
           GetBuilder<MainPageController>(builder: (controller) {
@@ -158,9 +156,10 @@ class SignScreen extends GetView {
                         } else if (snapshot.hasError) {
                           if(snapshot.data == null){
                             return Center(child: Padding(
-                              padding: const EdgeInsets.only(top:30.0),
-                              child: Text("you still didn't sing any document".tr),
-                            ),);
+                                padding: const EdgeInsets.only(top:30.0),
+                                child: Text("you still didn't sing any document".tr),
+                              ),
+                            );
                           }
                           return Text('Error: ${snapshot.error}');
                         }
@@ -329,15 +328,14 @@ class SignScreen extends GetView {
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Title(
                     color: Theme.of(context).colorScheme.onBackground,
-                    child: !Get.find<SessionVariablesController>().isAdmin()
-                      ?Text(
+                    child:Text(
                         "Document signed".tr,
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
                         ),
                       )
-                      :const SizedBox(height: 20,)
+                      
                         ),
                   ),
                 Expanded(

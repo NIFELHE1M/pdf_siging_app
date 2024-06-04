@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pdf_signing_app/controllers/buttomnavcontroller.dart';
-import 'package:pdf_signing_app/controllers/session_variables_controller.dart';
 import 'package:pdf_signing_app/screens/home.dart';
 import 'package:pdf_signing_app/screens/signdocandhistoryscreen.dart';
 import 'package:pdf_signing_app/widgets/buttomnav.dart';
@@ -30,7 +29,7 @@ class MainScreen extends GetView {
   Widget _buildMobileView(BuildContext context) {
     return Scaffold(
       appBar: const CustomAppBar(),
-      bottomNavigationBar: !Get.find<SessionVariablesController>().isAdmin()?const ButtomNavBar():null,
+      bottomNavigationBar: const ButtomNavBar(),
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,

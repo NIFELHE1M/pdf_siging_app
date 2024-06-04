@@ -67,6 +67,7 @@ class DeleteScreen extends GetView{
                 itemCount: documents.length,
                 itemBuilder: (context, index) {
                   var data = documents[index].data() as Map<String, dynamic>;
+                  String id = documents[index].id;
                   String session = data['session'] as String;
                   String email = data['email'] as String;
                   return Container(
@@ -102,7 +103,34 @@ class DeleteScreen extends GetView{
                           children: [
                             ElevatedButton(
                               onPressed: () {
-                                Get.find<DeleteController>().deleteItem(session ,context);
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext ctx) {
+                                  return AlertDialog(
+                                    title: Text('Please Confirm'.tr),
+                                    content: Text('Are you sure to remove the employee?'.tr),
+                                    actions: [
+                                      // The "Yes" button
+                                      TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                            // Remove the box
+                                            Get.find<DeleteController>().deleteItem(session ,context);
+                                            // Close the dialog
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Text('Yes'.tr)),
+                                          TextButton(
+                                            onPressed: () {
+                                              // Close the dialog
+                                              Navigator.of(context).pop();
+                                          },
+                                          child: Text('No'.tr))
+                                    ],
+                                  );
+                                });
+
+                                //Get.find<DeleteController>().deleteItem(session ,context);
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Theme.of(context).colorScheme.secondary
@@ -117,7 +145,7 @@ class DeleteScreen extends GetView{
                             const SizedBox(width: 12.0),
                             ElevatedButton(
                               onPressed: () {
-                                /////////////////////////////////
+                                Get.find<DeleteController>().exportExel(id, context);
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Theme.of(context).colorScheme.secondary
@@ -185,6 +213,7 @@ class DeleteScreen extends GetView{
                     itemCount: documents.length,
                     itemBuilder: (context, index) {
                       var data = documents[index].data() as Map<String, dynamic>;
+                      String id = documents[index].id;
                       String session = data['session'] as String;
                       String email = data['email'] as String;
                       return Card(
@@ -214,7 +243,32 @@ class DeleteScreen extends GetView{
                                     children: [
                                       ElevatedButton(
                                         onPressed: () {
-                                          Get.find<DeleteController>().deleteItem(session , context);
+                                          showDialog(
+                                context: context,
+                                builder: (BuildContext ctx) {
+                                  return AlertDialog(
+                                    title: Text('Please Confirm'.tr),
+                                    content: Text('Are you sure to remove the employee?'.tr),
+                                    actions: [
+                                      // The "Yes" button
+                                      TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                            // Remove the box
+                                            Get.find<DeleteController>().deleteItem(session ,context);
+                                            // Close the dialog
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Text('Yes'.tr)),
+                                          TextButton(
+                                            onPressed: () {
+                                              // Close the dialog
+                                              Navigator.of(context).pop();
+                                          },
+                                          child: Text('No'.tr))
+                                    ],
+                                  );
+                                });
                                         },
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor: Theme.of(context).colorScheme.secondary,
@@ -229,7 +283,7 @@ class DeleteScreen extends GetView{
                                       const SizedBox(width: 12.0),
                                       ElevatedButton(
                                         onPressed: () {
-                                          //Get.find<DeleteController>().exportExel(session , context);
+                                          Get.find<DeleteController>().exportExel(id, context);
                                         },
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor: Theme.of(context).colorScheme.secondary

@@ -46,6 +46,9 @@ dependencies:
   fl_chart: ^0.68.0
   pdf_image_renderer: ^0.7.0
   pdf: ^3.10.8
+  syncfusion_flutter_pdf: ^25.2.7
+  syncfusion_flutter_xlsio: ^25.2.7
+  open_file: ^3.3.2
 
 dev_dependencies:
   flutter_test:

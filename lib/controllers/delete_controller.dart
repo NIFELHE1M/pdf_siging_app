@@ -1,9 +1,18 @@
 // ignore_for_file: use_build_context_synchronously
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pdf_signing_app/dao/employeedao.dart';
+import 'package:pdf_signing_app/dao/exporthistory.dart';
+import 'package:pdf_signing_app/dao/historydao.dart';
 import 'package:pdf_signing_app/screens/alert_dialog.dart';
+import 'package:universal_html/html.dart';
+import 'package:open_file/open_file.dart';
+import 'package:pdf_signing_app/models/history.dart';
+
 
 class DeleteController extends GetxController {
   
@@ -36,7 +45,41 @@ class DeleteController extends GetxController {
         onTap: () {
           Navigator.pop(context);
           Navigator.pop(context);
-          Get.back();
         });
     }
+
+  Future<void> exportExel(String id, BuildContext context) async{
+    try{
+      FournisseurExcelDao excelDao = FournisseurExcelDao();
+
+      HistoryDao historyDao = HistoryDao(id);
+
+      List<History>? history = await historyDao.getAllHistory();
+
+      if(history == null)throw Exception('no-supliers-to-upload');
+
+      if(kIsWeb){
+        List<int> bytes = excelDao.getEXcelBytes(history);
+        AnchorElement(
+          href:
+              'data:application/octet-stream;charset=utf-16le;base64,${base64.encode(bytes)}')
+        ..setAttribute('download', 'history.xlsx')
+        ..click();
+      }else{
+        String? filePath= await excelDao.excportProduitExcelAndroidVersion(history);
+        if(filePath==null) throw Exception('_');
+        await OpenFile.open(filePath);
+      }
+    }catch(e){
+      CustomAlertDialog.show(
+        context: context,
+        message: 'the history is not exported'.tr, //translation
+        type: AlertType.warning,
+        onTap: () {
+          Navigator.pop(context);
+          Navigator.pop(context);
+        });
+    }
+  }
+
 }

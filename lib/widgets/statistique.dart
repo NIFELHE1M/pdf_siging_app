@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pdf_signing_app/controllers/session_variables_controller.dart';
 import 'package:pdf_signing_app/controllers/statistiquecontroller.dart';
 
 class DocumentSigningLineChart extends StatelessWidget {
@@ -11,7 +12,7 @@ class DocumentSigningLineChart extends StatelessWidget {
     return GetBuilder<StatistiqueController>(
       builder: (controller) {
         return FutureBuilder<List<int>>(
-          future: controller.getChartData(DateTime.now().year),
+          future:Get.find<SessionVariablesController>().isAdmin()?controller.getChartDataforadmin(DateTime.now().year) :controller.getChartData(DateTime.now().year),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
@@ -69,7 +70,7 @@ class DocumentSigningLineChart extends StatelessWidget {
                         leftTitles: AxisTitles(
                           sideTitles: SideTitles(
                             showTitles: true,
-                            reservedSize: snapshot.data!.reduce((a, b) => a > b ? a : b) + 2,
+                            reservedSize: 30,
                             interval: 1,
                             getTitlesWidget: (value, meta) {
                               const style = TextStyle(
@@ -77,8 +78,8 @@ class DocumentSigningLineChart extends StatelessWidget {
                               );
                               Widget text;
                               switch (value.toInt()) {
-                                case 10:
-                                  text = Text("10".tr, style: style);
+                                case 13:
+                                  text = Text("13".tr, style: style);
                                   break;
                                 case 20:
                                   text = Text("20".tr, style: style);
@@ -86,7 +87,9 @@ class DocumentSigningLineChart extends StatelessWidget {
                                 case 30:
                                   text = Text("30".tr, style: style);
                                   break;
-                                
+                                case 5:
+                                  text = Text("5".tr, style: style);
+                                  break;
                                 default:
                                   text = const Text('');
                                   break;
