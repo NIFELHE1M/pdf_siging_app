@@ -163,7 +163,7 @@ class SignScreen extends GetView {
                           }
                           return Text('Error: ${snapshot.error}');
                         }
-                        List<History> history =snapshot.data!;
+                        List<Historys> history =snapshot.data!;
                         return ListView.builder(
                           itemCount: history.length,
                           itemBuilder: (BuildContext context, int index) {
@@ -363,7 +363,7 @@ class SignScreen extends GetView {
                                       }
                                       return Text('Error: ${snapshot.error}');
                                     }
-                                  List<History> history= snapshot.data!;
+                                  List<Historys> history= snapshot.data!;
                       
                                   return ListView.builder(
                                     itemCount: history.length,

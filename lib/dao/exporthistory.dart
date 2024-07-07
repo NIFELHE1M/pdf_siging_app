@@ -8,7 +8,7 @@ import 'package:syncfusion_flutter_xlsio/xlsio.dart';
 
 class FournisseurExcelDao {
 
-  Future<String?> excportProduitExcelAndroidVersion(List<History> docs) async{
+  Future<String?> excportProduitExcelAndroidVersion(List<Historys> docs) async{
     try {
      
 
@@ -27,7 +27,7 @@ class FournisseurExcelDao {
     }
   }
 
-  List<int> getEXcelBytes(List<History> docs){
+  List<int> getEXcelBytes(List<Historys> docs){
     int i=1;
       final Workbook workboob=Workbook();
       final Worksheet sheet=workboob.worksheets[0];

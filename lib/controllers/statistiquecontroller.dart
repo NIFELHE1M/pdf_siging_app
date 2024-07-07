@@ -10,13 +10,13 @@ class StatistiqueController extends GetxController{
 
     HistoryDao historyDao = HistoryDao(Get.find<SessionVariablesController>().userId);
     
-    List<History> histories = await historyDao.getAllHistoryForYear(year);
+    List<Historys> histories = await historyDao.getAllHistoryForYear(year);
 
     // Initialize a list to store monthly counts
     List<int> monthlyCounts = List.filled(12, 0);
 
     // Process the history data to calculate the count for each month
-    for (History history in histories) {
+    for (Historys history in histories) {
       int month = history.date.toDate().month;
       monthlyCounts[month - 1]++;
     }
@@ -28,13 +28,13 @@ class StatistiqueController extends GetxController{
 
     HistoryDaoAdmin historyDaoadmin = HistoryDaoAdmin(Get.find<SessionVariablesController>().userId);
     
-    List<History> histories = await historyDaoadmin.getAllHistoryForYear(year);
+    List<Historys> histories = await historyDaoadmin.getAllHistoryForYear(year);
 
     // Initialize a list to store monthly counts
     List<int> monthlyCounts = List.filled(12, 0);
 
     // Process the history data to calculate the count for each month
-    for (History history in histories) {
+    for (Historys history in histories) {
       int month = history.date.toDate().month;
       monthlyCounts[month - 1]++;
     }

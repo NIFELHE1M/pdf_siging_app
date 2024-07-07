@@ -62,7 +62,7 @@ class Home extends GetView{
           ),
           child: GetBuilder<MainPageController>(
             builder: (controller){
-              return FutureBuilder<History>(
+              return FutureBuilder<Historys>(
                 future: controller.getLatestdocSigned(), 
                 builder: (context, snapshot){
                   if (snapshot.connectionState == ConnectionState.waiting) {
@@ -336,7 +336,7 @@ class Home extends GetView{
                       padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
                       child: GetBuilder<MainPageController>(
                         builder: (controller){
-                          return FutureBuilder<History>(
+                          return FutureBuilder<Historys>(
                             future: controller.getLatestdocSigned(), 
                             builder: (context, snapshot){
                               if (snapshot.connectionState == ConnectionState.waiting) {

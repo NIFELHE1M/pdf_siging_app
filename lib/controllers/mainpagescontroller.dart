@@ -14,19 +14,19 @@ class MainPageController extends GetxController{
     _historyDaoAdmin = HistoryDaoAdmin(Get.find<SessionVariablesController>().userId);
   }
 
-  Future<History>? getLatestdocSigned(){
+  Future<Historys>? getLatestdocSigned(){
     return _historyDao.getlatestHistory();
   }
 
-  Future<List<History>>? getallhistory(){
+  Future<List<Historys>>? getallhistory(){
     return _historyDao.getAllHistory();
   }
   
-  Future<History>? getLatestdocSignedAdmin(){
+  Future<Historys>? getLatestdocSignedAdmin(){
     return _historyDaoAdmin.getlatestHistory();
   }
 
-  Future<List<History>>? getallhistoryAdmin(){
+  Future<List<Historys>>? getallhistoryAdmin(){
     return _historyDaoAdmin.getAllHistory();
   }
 }

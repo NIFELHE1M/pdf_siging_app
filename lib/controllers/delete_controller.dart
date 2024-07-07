@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
-import 'dart:convert';
 
+import 'dart:convert';
+import 'package:flutter/src/widgets/navigator.dart' as navig;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,9 +10,9 @@ import 'package:pdf_signing_app/dao/employeedao.dart';
 import 'package:pdf_signing_app/dao/exporthistory.dart';
 import 'package:pdf_signing_app/dao/historydao.dart';
 import 'package:pdf_signing_app/screens/alert_dialog.dart';
-import 'package:universal_html/html.dart';
 import 'package:open_file/open_file.dart';
 import 'package:pdf_signing_app/models/history.dart';
+import 'package:universal_html/html.dart';
 
 
 class DeleteController extends GetxController {
@@ -43,8 +44,8 @@ class DeleteController extends GetxController {
         message: "the employee is deleted".tr, //translation
         type: AlertType.comfirmation,
         onTap: () {
-          Navigator.pop(context);
-          Navigator.pop(context);
+          navig.Navigator.pop(context);
+          navig.Navigator.pop(context);
         });
     }
 
@@ -54,7 +55,7 @@ class DeleteController extends GetxController {
 
       HistoryDao historyDao = HistoryDao(id);
 
-      List<History>? history = await historyDao.getAllHistory();
+      List<Historys>? history = await historyDao.getAllHistory();
 
       if(history == null)throw Exception('no-supliers-to-upload');
 
@@ -76,8 +77,8 @@ class DeleteController extends GetxController {
         message: 'the history is not exported'.tr, //translation
         type: AlertType.warning,
         onTap: () {
-          Navigator.pop(context);
-          Navigator.pop(context);
+          navig.Navigator.pop(context);
+          navig.Navigator.pop(context);
         });
     }
   }

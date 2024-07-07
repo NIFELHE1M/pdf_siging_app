@@ -1,13 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-class History {
+class Historys {
   late Timestamp date;
   late String filename;
   
 
-  History(this.date,this.filename);
+  Historys(this.date,this.filename);
 
-  History.fromJson(Map<String, dynamic> json){
+  Historys.fromJson(Map<String, dynamic> json){
     date = json['date'] as Timestamp;
     filename = json['filename'] as String;
   }

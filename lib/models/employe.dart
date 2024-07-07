@@ -3,7 +3,7 @@ import 'package:pdf_signing_app/models/history.dart';
 
 class Employee extends Personel{
 
-  late List<History>? history;
+  late List<Historys>? history;
 
   Employee({
     required super.fname, 

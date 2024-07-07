@@ -33,7 +33,7 @@ class PdfSigningController extends GetxController{
         HistoryDao historyDao = HistoryDao(Get.find<SessionVariablesController>().userId);
         
         await historyDao.addHistory(
-          history: History(
+          history: Historys(
             Timestamp.fromMillisecondsSinceEpoch(DateTime.now().millisecondsSinceEpoch),
             filename
           )
@@ -44,7 +44,7 @@ class PdfSigningController extends GetxController{
         HistoryDaoAdmin historyDaoAdmin = HistoryDaoAdmin(Get.find<SessionVariablesController>().userId);
         
         await historyDaoAdmin.addHistory(
-          history: History(
+          history: Historys(
             Timestamp.fromMillisecondsSinceEpoch(DateTime.now().millisecondsSinceEpoch),
             filename
           )
